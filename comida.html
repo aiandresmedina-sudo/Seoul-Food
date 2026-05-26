@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Seoul Food</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body{
+    background: linear-gradient(135deg,#8ec5ff,#ffb6e6);
+    min-height:100vh;
+}
+
+/* LOGIN */
+
+.login-container{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:linear-gradient(135deg,#8ec5ff,#ffb6e6);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    z-index:9999;
+}
+
+.login-box{
+    background:white;
+    padding:40px;
+    border-radius:25px;
+    width:350px;
+    text-align:center;
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+.login-box h1{
+    color:#ff4fa3;
+    margin-bottom:25px;
+}
+
+.login-box input{
+    width:100%;
+    padding:15px;
+    margin-bottom:15px;
+    border:none;
+    border-radius:15px;
+    background:#f1f1f1;
+    font-size:16px;
+}
+
+.login-box button{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:15px;
+    background:#ff4fa3;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.login-box button:hover{
+    background:#ff2e8a;
+}
+
+.google-btn{
+    background:#4285F4 !important;
+}
+
+.google-btn:hover{
+    background:#2f6fe0 !important;
+}
+
+.separador{
+    margin:15px 0;
+    color:#999;
+}
+
+/* BIENVENIDA */
+
+.bienvenida{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:linear-gradient(135deg,#ffb6e6,#8ec5ff);
+    display:none;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    z-index:99999;
+    color:white;
+    text-align:center;
+}
+
+.bienvenida h1{
+    font-size:50px;
+    text-shadow:2px 2px 5px black;
+}
+
+.bienvenida p{
+    margin-top:20px;
+    font-size:25px;
+}
+
+/* HEADER */
+
+header{
+    background: rgba(255,255,255,0.2);
+    backdrop-filter: blur(10px);
+    padding:20px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 5px 10px rgba(0,0,0,0.1);
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+.logo img{
+    width:90px;
+    height:90px;
+    border-radius:20px;
+}
+
+.logo h1{
+    color:white;
+    font-size:35px;
+    text-shadow:2px 2px 5px black;
+}
+
+.carrito-btn{
+    background:#ff4fa3;
+    color:white;
+    border:none;
+    padding:12px 20px;
+    border-radius:15px;
+    cursor:pointer;
+    font-size:16px;
+    transition:0.3s;
+}
+
+.carrito-btn:hover{
+    background:#ff2e8a;
+}
+
+/* PRODUCTOS */
+
+.container{
+    padding:40px;
+}
+
+.titulo{
+    text-align:center;
+    color:white;
+    font-size:40px;
+    margin-bottom:40px;
+    text-shadow:2px 2px 5px black;
+}
+
+.productos{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:30px;
+}
+
+.card{
+    background:white;
+    border-radius:25px;
+    overflow:hidden;
+    box-shadow:0 10px 20px rgba(0,0,0,0.2);
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+}
+
+.card img{
+    width:100%;
+    height:250px;
+    object-fit:cover;
+}
+
+.card-content{
+    padding:20px;
+    text-align:center;
+}
+
+.card h2{
+    color:#ff4fa3;
+    margin-bottom:10px;
+}
+
+.precio{
+    font-size:22px;
+    color:#4a4a4a;
+    margin-bottom:15px;
+}
+
+.card button{
+    background:#7d8dff;
+    color:white;
+    border:none;
+    padding:10px 20px;
+    border-radius:15px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.card button:hover{
+    background:#5a6eff;
+}
+
+/* CARRITO */
+
+.carrito{
+    position:fixed;
+    top:0;
+    right:-400px;
+    width:400px;
+    height:100%;
+    background:white;
+    padding:20px;
+    box-shadow:-5px 0 15px rgba(0,0,0,0.2);
+    transition:0.4s;
+    overflow-y:auto;
+}
+
+.carrito.active{
+    right:0;
+}
+
+.carrito h2{
+    text-align:center;
+    color:#ff4fa3;
+    margin-bottom:20px;
+}
+
+.item{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:15px;
+    border-bottom:1px solid #ccc;
+    padding-bottom:10px;
+}
+
+.total{
+    margin-top:20px;
+    font-size:22px;
+    text-align:center;
+}
+
+.factura{
+    margin-top:20px;
+    background:#ffe6f4;
+    padding:15px;
+    border-radius:15px;
+}
+
+.contacto{
+    margin-top:50px;
+    background:rgba(255,255,255,0.3);
+    padding:30px;
+    border-radius:20px;
+    text-align:center;
+    color:white;
+}
+
+.contacto h2{
+    margin-bottom:15px;
+    font-size:35px;
+}
+
+.contacto p{
+    margin:10px;
+    font-size:18px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+
+<div class="login-container" id="login">
+
+    <div class="login-box">
+
+        <h1>🍜 Seoul Food</h1>
+
+        <input type="email" id="correo" placeholder="Correo electrónico">
+
+        <input type="password" id="password" placeholder="Contraseña">
+
+        <button onclick="loginNormal()">
+            Iniciar Sesión
+        </button>
+
+        <div class="separador">o</div>
+
+        <button class="google-btn" onclick="loginGoogle()">
+            🔵 Iniciar con Google
+        </button>
+
+    </div>
+
+</div>
+
+<!-- BIENVENIDA -->
+
+<div class="bienvenida" id="bienvenida">
+
+    <h1 id="mensajeBienvenida"></h1>
+
+    <p>Entrando al menú...</p>
+
+</div>
+
+<header>
+
+<div class="logo">
+<img src="logo.png" alt="logo">
+<h1>Seoul Food</h1>
+</div>
+
+<button class="carrito-btn" onclick="toggleCarrito()">
+🛒 Carrito
+</button>
+
+</header>
+
+<div class="container">
+
+<h1 class="titulo">Productos Coreanos 💖</h1>
+
+<div class="productos">
+
+<div class="card">
+<img src="https://i.imgur.com/Z5q6F5T.png">
+<div class="card-content">
+<h2>Samyang Carbonara</h2>
+<p class="precio">Q25</p>
+<button onclick="agregar('Samyang Carbonara',25)">
+Agregar
+</button>
+</div>
+</div>
+
+<div class="card">
+<img src="https://i.imgur.com/eV7yQ4K.png">
+<div class="card-content">
+<h2>Pepero Chocolate</h2>
+<p class="precio">Q18</p>
+<button onclick="agregar('Pepero Chocolate',18)">
+Agregar
+</button>
+</div>
+</div>
+
+<div class="card">
+<img src="https://i.imgur.com/y0vW9sR.png">
+<div class="card-content">
+<h2>Milkis</h2>
+<p class="precio">Q15</p>
+<button onclick="agregar('Milkis',15)">
+Agregar
+</button>
+</div>
+</div>
+
+<div class="card">
+<img src="https://i.imgur.com/xT9XK7R.png">
+<div class="card-content">
+<h2>Soju Uva</h2>
+<p class="precio">Q35</p>
+<button onclick="agregar('Soju Uva',35)">
+Agregar
+</button>
+</div>
+</div>
+
+<div class="card">
+<img src="https://i.imgur.com/6S4dJ8o.png">
+<div class="card-content">
+<h2>Nongshim Ramyun</h2>
+<p class="precio">Q22</p>
+<button onclick="agregar('Nongshim Ramyun',22)">
+Agregar
+</button>
+</div>
+</div>
+
+<div class="card">
+<img src="https://i.imgur.com/qxR6x2V.png">
+<div class="card-content">
+<h2>Bubble Tea</h2>
+<p class="precio">Q28</p>
+<button onclick="agregar('Bubble Tea',28)">
+Agregar
+</button>
+</div>
+</div>
+
+</div>
+
+<div class="contacto">
+<h2>Contáctanos 💌</h2>
+
+<p>📍 Guatemala</p>
+<p>📞 +502 1234-5678</p>
+<p>📧 seoulfood@gmail.com</p>
+<p>📸 Instagram: @SeoulFoodGT</p>
+
+</div>
+
+</div>
+
+<!-- CARRITO -->
+
+<div class="carrito" id="carrito">
+
+<h2>🛒 Carrito</h2>
+
+<div id="lista"></div>
+
+<div class="total" id="total">
+Total: Q0
+</div>
+
+<div class="factura">
+<h3>Mini Factura 🧾</h3>
+<p id="factura-texto"></p>
+</div>
+
+</div>
+
+<!-- FIREBASE -->
+
+<script type="module">
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {
+getAuth,
+GoogleAuthProvider,
+signInWithPopup
+}
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+/* CONFIG FIREBASE */
+
+const firebaseConfig = {
+
+  apiKey: "TU_API_KEY",
+
+  authDomain: "TU_PROYECTO.firebaseapp.com",
+
+  projectId: "TU_PROYECTO",
+
+  storageBucket: "TU_PROYECTO.appspot.com",
+
+  messagingSenderId: "XXXXXXXX",
+
+  appId: "XXXXXXXX"
+
+};
+
+/* INICIAR FIREBASE */
+
+const app = initializeApp(firebaseConfig);
+
+const auth = getAuth(app);
+
+const provider = new GoogleAuthProvider();
+
+/* CARRITO */
+
+let carrito = [];
+let total = 0;
+
+/* LOGIN NORMAL */
+
+window.loginNormal = function(){
+
+    let correo = document.getElementById('correo').value;
+
+    let password = document.getElementById('password').value;
+
+    if(correo === "" || password === ""){
+        alert("Completa todos los campos");
+        return;
+    }
+
+    let nombre = correo.split("@")[0];
+
+    mostrarBienvenida(nombre);
+}
+
+/* LOGIN GOOGLE REAL */
+
+window.loginGoogle = async function(){
+
+    try{
+
+        const result = await signInWithPopup(auth, provider);
+
+        const user = result.user;
+
+        mostrarBienvenida(user.displayName);
+
+    }catch(error){
+
+        alert("Error al iniciar sesión");
+
+        console.log(error);
+
+    }
+
+}
+
+/* BIENVENIDA */
+
+function mostrarBienvenida(nombre){
+
+    document.getElementById('login').style.display = "none";
+
+    let bienvenida = document.getElementById('bienvenida');
+
+    bienvenida.style.display = "flex";
+
+    document.getElementById('mensajeBienvenida').innerHTML =
+    `💖 Bienvenido ${nombre}`;
+
+    setTimeout(()=>{
+
+        bienvenida.style.display = "none";
+
+    },5000);
+}
+
+/* CARRITO */
+
+window.toggleCarrito = function(){
+
+    document.getElementById('carrito').classList.toggle('active');
+
+}
+
+window.agregar = function(nombre,precio){
+
+    carrito.push({nombre,precio});
+
+    total += precio;
+
+    actualizar();
+
+}
+
+function actualizar(){
+
+    let lista = document.getElementById('lista');
+
+    lista.innerHTML = "";
+
+    carrito.forEach(producto=>{
+
+        lista.innerHTML += `
+        <div class="item">
+            <span>${producto.nombre}</span>
+            <span>Q${producto.precio}</span>
+        </div>
+        `;
+    });
+
+    document.getElementById('total').innerHTML =
+    `Total: Q${total}`;
+
+    document.getElementById('factura-texto').innerHTML =
+    `
+    Productos comprados: ${carrito.length}<br>
+    Total a pagar: Q${total}<br>
+    ¡Gracias por comprar en Seoul Food! 💖
+    `;
+}
+
+</script>
+
+</body>
+</html>
