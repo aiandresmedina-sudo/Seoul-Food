@@ -452,40 +452,47 @@ Total: Q0
 
 </div>
 
-<!-- FIREBASE -->
-
+html id="8u3t2n"
 <script type="module">
 
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+/* FIREBASE */
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.13.0/firebase-app.js";
+
+import { getAnalytics } from "https://www.gstatic.com/firebasejs/12.13.0/firebase-analytics.js";
 
 import {
 getAuth,
 GoogleAuthProvider,
 signInWithPopup
 }
-from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+from "https://www.gstatic.com/firebasejs/12.13.0/firebase-auth.js";
 
-/* CONFIG FIREBASE */
+/* CONFIG */
 
 const firebaseConfig = {
 
-  apiKey: "TU_API_KEY",
+    apiKey: "AIzaSyApg9PEgz7aFtzJjxgjgjOqx3YMh06I7Sw",
 
-  authDomain: "TU_PROYECTO.firebaseapp.com",
+    authDomain: "seoul-food-efde5.firebaseapp.com",
 
-  projectId: "TU_PROYECTO",
+    projectId: "seoul-food-efde5",
 
-  storageBucket: "TU_PROYECTO.appspot.com",
+    storageBucket: "seoul-food-efde5.firebasestorage.app",
 
-  messagingSenderId: "XXXXXXXX",
+    messagingSenderId: "178522146541",
 
-  appId: "XXXXXXXX"
+    appId: "1:178522146541:web:22e22377df6539954deee4",
+
+    measurementId: "G-RYC2V7HN02"
 
 };
 
 /* INICIAR FIREBASE */
 
 const app = initializeApp(firebaseConfig);
+
+const analytics = getAnalytics(app);
 
 const auth = getAuth(app);
 
@@ -494,6 +501,7 @@ const provider = new GoogleAuthProvider();
 /* CARRITO */
 
 let carrito = [];
+
 let total = 0;
 
 /* LOGIN NORMAL */
@@ -505,7 +513,9 @@ window.loginNormal = function(){
     let password = document.getElementById('password').value;
 
     if(correo === "" || password === ""){
+
         alert("Completa todos los campos");
+
         return;
     }
 
@@ -528,9 +538,9 @@ window.loginGoogle = async function(){
 
     }catch(error){
 
-        alert("Error al iniciar sesión");
-
         console.log(error);
+
+        alert(error.message);
 
     }
 
@@ -602,6 +612,8 @@ function actualizar(){
 }
 
 </script>
+```
+
 
 </body>
 </html>
